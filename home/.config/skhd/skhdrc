@@ -95,7 +95,11 @@ shift + alt - k : yabai -m window --swap north
 shift + cmd - h : yabai -m window --warp west
 shift + cmd - l : yabai -m window --warp east
 shift + cmd - j : yabai -m window --warp south
-shift + cmd - k : yabai -m window --warp north
+# Rex uses shift+cmd+k for its session picker, so the key passes through there.
+shift + cmd - k [
+    "Rex" ~
+    *     : yabai -m window --warp north
+]
 
 # resize window; fallback handles windows with no such edge
 alt + cmd - h : yabai -m window --resize left:-40:0  || yabai -m window --resize right:-40:0
